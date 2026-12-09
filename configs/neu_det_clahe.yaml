@@ -1,0 +1,17 @@
+# MindYOLO 数据集配置（CLAHE 对比度增强消融实验版本）
+# 划分与原始版本完全一致，仅输入图像经过 CLAHE 局部直方图均衡化处理
+
+data:
+  dataset_name: neu_det_clahe
+  train_set: ./data/neu_det_yolo_clahe/train.txt
+  val_set: ./data/neu_det_yolo_clahe/val.txt
+  test_set: ./data/neu_det_yolo_clahe/test.txt
+  nc: 6
+
+  names:
+    - crazing
+    - inclusion
+    - patches
+    - pitted_surface
+    - rolled-in_scale
+    - scratches

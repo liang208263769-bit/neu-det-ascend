@@ -1,0 +1,35 @@
+{
+  "total_images": 1800,
+  "total_boxes": 4189,
+  "avg_boxes_per_image": 2.327,
+  "split_counts": {
+    "train": 1260,
+    "val": 270,
+    "test": 270
+  },
+  "image_counts_by_class": {
+    "crazing": 300,
+    "inclusion": 300,
+    "patches": 300,
+    "pitted_surface": 300,
+    "rolled-in_scale": 300,
+    "scratches": 300
+  },
+  "box_counts_by_class": {
+    "crazing": 689,
+    "patches": 881,
+    "inclusion": 1011,
+    "pitted_surface": 432,
+    "rolled-in_scale": 628,
+    "scratches": 548
+  },
+  "avg_box_area_ratio_by_class": {
+    "crazing": 0.2309,
+    "patches": 0.1282,
+    "inclusion": 0.0705,
+    "pitted_surface": 0.5675,
+    "rolled-in_scale": 0.1471,
+    "scratches": 0.0915
+  },
+  "seed": 42
+}

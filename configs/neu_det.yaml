@@ -1,0 +1,18 @@
+# MindYOLO 数据集配置：NEU-DET 热轧带钢表面缺陷检测（6 类）
+# 适用于 ModelArts 昇腾 910B2 (MindSpore 2.7) 训练，输入尺寸推荐 320x320
+
+data:
+  dataset_name: neu_det
+  train_set: ./data/neu_det_yolo/train.txt
+  val_set: ./data/neu_det_yolo/val.txt
+  test_set: ./data/neu_det_yolo/test.txt
+  nc: 6
+
+  # 严格对应 NEU-DET XML 中的 6 类缺陷标签名称（顺序不可随意改动）
+  names:
+    - crazing           # 0: 裂纹
+    - inclusion         # 1: 夹杂
+    - patches           # 2: 斑块
+    - pitted_surface    # 3: 麻面
+    - rolled-in_scale   # 4: 氧化铁皮压入
+    - scratches         # 5: 划痕
