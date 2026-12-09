@@ -1,0 +1,8 @@
+__BASE__: [
+  '../mindyolo/configs/yolov5/yolov5n.yaml',
+  './neu_det.yaml',
+]
+
+img_size: 320
+per_batch_size: 32
+sync_bn: False
