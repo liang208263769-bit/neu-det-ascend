@@ -9,7 +9,19 @@
   - `YOLOv5n-FP16`（5.2 MB）：纯 NPU **`10.805 ms` (`92.55 FPS`)**，端到端 `18.940 ms` (`52.80 FPS`)
   - `YOLOv5s-FP16`（16.0 MB）：纯 NPU **`12.630 ms` (`79.18 FPS`)**，端到端 `20.871 ms` (`47.91 FPS`)，较 FP32 提速 **13.5%**
 
-## 2. 完整工程目录结构
+## 2. Atlas 200I DK A2 端侧实机检测前后对比展示（5 组典型缺陷）
+
+以下 5 组样本均由 **Atlas 200I DK A2 (`Ascend 310B4`)** 加载 `yolov5s_320_clahe_fp16.om` 实机推理生成，每组横向展示 **检测前表面图像（左）** 与 **端侧实时检测结果（右）**：
+
+| 缺陷类别 | 检测前（待检带钢表面） | 检测后（200I DK A2 实机推理画框） |
+| :---: | :---: | :---: |
+| **裂纹 (`crazing`)** | <img src="results/showcase/crazing_before.jpg" width="220" alt="crazing before" /> | <img src="results/showcase/crazing_after.jpg" width="220" alt="crazing after" /> |
+| **夹杂 (`inclusion`)** | <img src="results/showcase/inclusion_before.jpg" width="220" alt="inclusion before" /> | <img src="results/showcase/inclusion_after.jpg" width="220" alt="inclusion after" /> |
+| **斑块 (`patches`)** | <img src="results/showcase/patches_before.jpg" width="220" alt="patches before" /> | <img src="results/showcase/patches_after.jpg" width="220" alt="patches after" /> |
+| **麻面 (`pitted_surface`)** | <img src="results/showcase/pitted_surface_before.jpg" width="220" alt="pitted surface before" /> | <img src="results/showcase/pitted_surface_after.jpg" width="220" alt="pitted surface after" /> |
+| **划痕 (`scratches`)** | <img src="results/showcase/scratches_before.jpg" width="220" alt="scratches before" /> | <img src="results/showcase/scratches_after.jpg" width="220" alt="scratches after" /> |
+
+## 3. 完整工程目录结构
 ```text
 neu-det-ascend/
 ├── README.md                                  # 项目总览、核心成果与操作手册
@@ -38,7 +50,7 @@ neu-det-ascend/
     └── 04_课程报告核心底稿与完整实验数据汇总.md # 完整理论论证、消融总表与板端性能分析底稿
 ```
 
-## 3. 最终交付物核对清单（对照课设评分项）
+## 4. 最终交付物核对清单（对照课设评分项）
 - [x] **代码与 Git 记录（10%）**：本目录全套 9 个脚本 + 6 个配置文件，建议各组员按 `docs/02_8人分工与答辩速记卡.md` 认领对应脚本，分批用各自账号提交 Git。
 - [x] **板端部署与演示视频（25%）**：从 7046 开发板下载 `demo_200i.mp4`（270 帧双屏实时画框与 HUD），并可附加一段 30 秒电脑录屏（展示在 7046 执行 `npu-smi info` 与 `07_infer_200i.py` 打印实时 FPS 的终端过程）。
 - [x] **课程报告（40%）**：直接基于 `docs/04_课程报告核心底稿与完整实验数据汇总.md` 排版成 Word/PDF，插入从 `cloud_results.zip` 解压出的混淆矩阵图与画框对比图，附 `docs/03_AI使用声明模板.md`。
