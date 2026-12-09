@@ -1,0 +1,28 @@
+# 数据集与大体积压缩包（避免污染 Git 仓库和撑爆 ModelArts 5GB 数据盘）
+data/
+*.zip
+*.tar
+*.tar.gz
+
+# 模型权重与转换产物（仅保留结果统计图表与关键指标 JSON/CSV）
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.mindir
+*.om
+*.ms
+
+# 训练日志与输出缓存
+outputs/
+runs/
+rank_0/
+kernel_meta/
+*.log
+
+# Python / Jupyter 缓存
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
